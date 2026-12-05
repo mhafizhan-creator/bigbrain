@@ -1,0 +1,4 @@
+name: bigbrain
+version: 2.0.0
+description: "SQLite WAL + FTS5 memory backend: structured searchable entries, TTL expiration, recall cache, OCR attachments, bigbrain_search/add/stats tools. 5x memory capacity, recall speed and headroom vs the flat-file store."
+external_dependencies: []
