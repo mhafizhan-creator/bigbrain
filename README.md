@@ -72,47 +72,19 @@ Paste an image/PDF path in a message → it's OCR'd and injected as `[ocr:<file>
 
 ## 💎 Paid version — coming soon
 
-Premium features specified in `PAID_FEATURES.md`, implemented as `PaidBigBrain(BigBrain)` in `paid/bigbrain_paid/`. Requires a `BIGBRAIN_LICENSE_KEY`.
+A premium tier is planned. Features under consideration:
 
-| Feature | Free | Paid |
-|---|---:|---:|
-| SQLite WAL backend | ✅ | ✅ |
-| FTS5 full-text recall every turn | ✅ | ✅ |
-| OCR attachments | ✅ | ✅ |
-| TTL expiration + LRU eviction | ✅ | ✅ |
-| Recall cache | ✅ | ✅ |
-| `bigbrain_search` / `bigbrain_add` / `bigbrain_stats` | ✅ | ✅ |
-| Mirror built-in memory-tool writes | ✅ | ✅ |
-| Fail-closed hooks | ✅ | ✅ |
-| **Vector / semantic recall** (TF-IDF fused with FTS5) | ❌ | ✅ |
-| **Cross-session / cross-profile memory** (`session \| profile \| global`) | ❌ | ✅ |
-| **Pinned entries + named collections** (never expire) | ❌ | ✅ |
-| **LLM-assisted dedup & consolidation** | ❌ | ✅ |
-| **Export / import** (JSON, Markdown) | ❌ | ✅ |
-| **Audit log** (actor, timestamp, action) | ❌ | ✅ |
-| **Encryption at rest** (Fernet, machine-bound) | ❌ | ✅ |
-| **Web dashboard panel** (`/memory/bigbrain`) | ❌ | ✅ |
-| **Entry cap** | 20,000 | 100,000 |
-| **Recall top-k** | 8 | 50 |
-| **Default turn TTL** | 7 days | 30 days |
+- Vector / semantic recall fused with FTS5
+- Cross-session / cross-profile memory sharing
+- Pinned entries + named collections (never expire)
+- LLM-assisted dedup & consolidation
+- JSON / Markdown export & import
+- Append-only audit log
+- Encryption at rest
+- Web dashboard panel
+- Higher limits (100k entries, top-k 50, 30-day TTL)
 
-**Coming soon activation:**
-
-```powershell
-hermes config set memory.provider bigbrain_paid
-hermes gateway restart
-```
-
-Without a license key, `PaidBigBrain` degrades to free-feature behavior and premium tools return a `paid_feature: true` error. With `BIGBRAIN_LICENSE_KEY` set, premium tools are advertised and callable.
-
----
-
-## 🔐 Lifetime activation (this machine)
-
-On first start, BigBrain Paid auto-generates a **machine-bound lifetime license** — never expires, no key entry required:
-
-- **Your laptop:** lifetime activation, no expiry
-- **Future GitHub purchasers:** timed key bound to their machine fingerprint; fails after expiry or on a different machine
+The paid version will require a license key. Without it, Hermes runs the free version above. Stay tuned.
 
 ---
 
@@ -120,7 +92,6 @@ On first start, BigBrain Paid auto-generates a **machine-bound lifetime license*
 
 - **SQLite WAL** — concurrent-safe, crash-resistant
 - **FTS5** — full-text search with bm25 ranking
-- **TF-IDF** — semantic (vector-style) recall without heavy ML deps (numpy only)
 - **Fail-closed** — every hook catches exceptions and returns `""`; never raises, never breaks a turn
 - **8s prefetch budget** — OCR + recall stay inside Hermes' manager timeout
 - **Model-agnostic** — works with any Hermes model provider
