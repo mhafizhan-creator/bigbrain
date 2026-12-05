@@ -2,29 +2,23 @@
 
 BigBrain — SQLite WAL + FTS5 memory backend for Hermes Agent. Replaces the flat `§`-delimited MEMORY.md/USER.md files with structured, searchable, expiring entries.
 
-## Free vs paid
+## Free version — available now
 
-| Feature | Free | Paid |
-|---|---:|---:|
-| SQLite WAL backend | ✅ | ✅ |
-| FTS5 full-text recall every turn (prefetch hook) | ✅ | ✅ |
-| OCR attachments (images/PDFs via local Tesseract) | ✅ | ✅ |
-| TTL expiration + LRU eviction (20k entry cap) | ✅ | ✅ |
-| Recall cache (~1 ms on repeat queries) | ✅ | ✅ |
-| `bigbrain_search` / `bigbrain_add` / `bigbrain_stats` tools | ✅ | ✅ |
-| Mirror built-in memory-tool writes (add/replace/remove) | ✅ | ✅ |
-| Fail-closed hooks — never breaks a turn | ✅ | ✅ |
-| Vector / semantic recall (embeddings + re-rank) | ❌ | ✅ |
-| Cross-session / cross-profile memory sharing | ❌ | ✅ |
-| Pinned + never-expire entries, named collections | ❌ | ✅ |
-| LLM-assisted dedup & consolidation (cron) | ❌ | ✅ |
-| Export / import (JSON, Markdown) | ❌ | ✅ |
-| Audit log (actor, timestamp, action) | ❌ | ✅ |
-| Encryption at rest (Fernet) | ❌ | ✅ |
-| Web dashboard panel | ❌ | ✅ |
-| Higher limits (100k entries, top-k 50) | ❌ | ✅ |
+All of the following ship in `free/bigbrain/` under the MIT license:
 
-All features discussed so far ship in the **free** version. The **paid** version is specified in `PAID_FEATURES.md` and implemented as `PaidBigBrain(BigBrain)` in `paid/`.
+| Feature | Status |
+|---|---:|
+| SQLite WAL backend (`bigbrain.db` in `cache/bigbrain/`) | ✅ Now |
+| FTS5 full-text recall on every turn (`prefetch` hook) | ✅ Now |
+| OCR attachments — images/PDFs via local Tesseract + PyMuPDF | ✅ Now |
+| TTL expiration + LRU eviction (20,000 entry cap) | ✅ Now |
+| Recall cache (~1 ms on repeat queries) | ✅ Now |
+| `bigbrain_search(query, target, limit)` tool | ✅ Now |
+| `bigbrain_add(content, target, tags, ttl_seconds)` tool | ✅ Now |
+| `bigbrain_stats()` tool | ✅ Now |
+| Mirrors built-in memory-tool writes (add/replace/remove) | ✅ Now |
+| Fail-closed hooks — never breaks a turn | ✅ Now |
+| 5x memory capacity vs baseline (20,000 / 6,875 char limits) | ✅ Now |
 
 ## Install (free)
 
@@ -54,9 +48,30 @@ hermes gateway restart        # BigBrain autoloads here
 
 `memory.provider` is constructed at agent startup (verified-architecture.md). Setting `memory.provider=bigbrain` in config.yaml means BigBrain loads automatically on every `hermes gateway restart` — no per-session setup.
 
-## Paid version
+## Paid version — coming soon
 
-See `PAID_FEATURES.md` for the premium feature spec and `paid/bigbrain_paid.py` for the extension skeleton. Contact for a paid license key.
+Premium features are specified in `PAID_FEATURES.md` and stubbed as `PaidBigBrain(BigBrain)` in `paid/bigbrain_paid.py`. They are **not yet released** and will require a `BIGBRAIN_LICENSE_KEY`.
+
+| Feature | Status |
+|---|---:|
+| Vector / semantic recall (embeddings + re-rank, fused with FTS5) | Coming soon |
+| Cross-session / cross-profile memory sharing (`scope: session | profile | global`) | Coming soon |
+| Pinned + never-expire entries, named collections | Coming soon |
+| LLM-assisted dedup & consolidation (`bigbrain_consolidate`) | Coming soon |
+| Export / import (JSON, Markdown) | Coming soon |
+| Audit log (`bigbrain_audit`, actor/timestamp/action) | Coming soon |
+| Encryption at rest (Fernet, `BIGBRAIN_PASSPHRASE`) | Coming soon |
+| Web dashboard panel (`/memory/bigbrain`) | Coming soon |
+| Higher limits — 100k entries, top-k 50, 30-day default TTL | Coming soon |
+
+Without a license key, `PaidBigBrain` degrades to free-feature behavior and premium tools return a `paid_feature: true` error. With `BIGBRAIN_LICENSE_KEY` set, premium tools are advertised in tool schemas and callable.
+
+**Coming soon activation:**
+
+```powershell
+hermes config set memory.provider bigbrain_paid
+hermes gateway restart
+```
 
 ## License
 
