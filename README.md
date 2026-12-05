@@ -20,6 +20,30 @@ All of the following ship in `free/bigbrain/` under the MIT license:
 | Fail-closed hooks — never breaks a turn | ✅ Now |
 | 5x memory capacity vs baseline (20,000 / 6,875 char limits) | ✅ Now |
 
+## Free vs Paid — side by side
+
+| Feature | Free (now) | Paid (coming soon) |
+|---|---:|---:|
+| SQLite WAL backend | ✅ | ✅ |
+| FTS5 full-text recall every turn | ✅ | ✅ |
+| OCR attachments (images/PDFs) | ✅ | ✅ |
+| TTL expiration + LRU eviction | ✅ | ✅ |
+| Recall cache (~1 ms repeat queries) | ✅ | ✅ |
+| `bigbrain_search` / `bigbrain_add` / `bigbrain_stats` | ✅ | ✅ |
+| Mirror built-in memory-tool writes | ✅ | ✅ |
+| Fail-closed hooks | ✅ | ✅ |
+| Vector / semantic recall | ❌ | ✅ |
+| Cross-session / cross-profile memory | ❌ | ✅ |
+| Pinned entries + named collections | ❌ | ✅ |
+| LLM-assisted dedup & consolidation | ❌ | ✅ |
+| Export / import (JSON, Markdown) | ❌ | ✅ |
+| Audit log | ❌ | ✅ |
+| Encryption at rest (Fernet) | ❌ | ✅ |
+| Web dashboard panel | ❌ | ✅ |
+| Entry cap | 20,000 | 100,000 |
+| Recall top-k | 8 | 50 |
+| Default turn TTL | 7 days | 30 days |
+
 ## Install (free)
 
 ```powershell
