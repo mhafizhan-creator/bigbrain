@@ -1,0 +1,4 @@
+name: bigbrain_paid
+version: 2.0.0
+description: "BigBrain Paid — full-featured SQLite WAL + FTS5 memory backend with semantic search, cross-session sharing, pinned collections, LLM dedup consolidation, export/import, audit log, encryption at rest, and dashboard panel. Lifetime-activated per machine."
+external_dependencies: []
