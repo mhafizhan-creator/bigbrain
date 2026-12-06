@@ -1,4 +1,4 @@
-# 🧠 hermes-bigbrain
+# 🧠 bigbrain
 
 **Structured, searchable, expiring memory for Hermes Agent.**
 
@@ -104,4 +104,4 @@ MIT (free version). Paid version is commercial.
 
 ---
 
-**Repository:** https://github.com/mhafizhan-creator/hermes-bigbrain
+**Repository:** https://github.com/mhafizhan-creator/bigbrain
